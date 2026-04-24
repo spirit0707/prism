@@ -59,7 +59,7 @@ export function ArticleDetail() {
               {a.error_message}
             </div>
           )}
-          <article className="prose prose-invert max-w-none whitespace-pre-wrap text-sm leading-relaxed">
+          <article className="prose max-w-none whitespace-pre-wrap text-sm leading-relaxed">
             {a.content_clean ?? a.content_raw ?? "Содержимое не извлечено"}
           </article>
         </CardContent>
