@@ -58,3 +58,8 @@ docker-compose.override.yml
 *.log
 logs/
 tmp/
+
+# Celery
+backend/celerybeat-schedule
+celerybeat-schedule
+celerybeat.pid
