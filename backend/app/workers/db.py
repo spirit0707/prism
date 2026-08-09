@@ -3,10 +3,15 @@ from contextlib import contextmanager
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.db import sync_database_url
 
-sync_engine = create_engine(sync_database_url(), pool_pre_ping=True)
+sync_engine = create_engine(
+    sync_database_url(),
+    pool_pre_ping=True,
+    poolclass=NullPool,
+)
 SyncSession = sessionmaker(sync_engine, expire_on_commit=False)
 
 

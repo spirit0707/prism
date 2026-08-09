@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 
 import feedparser
-from dateutil import parser as date_parser
+from email.utils import parsedate_to_datetime
 
 
 @dataclass
@@ -35,15 +35,25 @@ def fetch_feed(url: str, etag: str | None = None) -> tuple[list[RSSEntry], str |
 
 
 def _parse_date(entry) -> datetime | None:
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed") or entry.get("created_parsed")
+    if parsed:
+        try:
+            dt = datetime(*parsed[:6], tzinfo=timezone.utc)
+            return dt
+        except Exception:
+            pass
+
     for field in ("published", "updated", "created"):
         value = entry.get(field)
         if not value:
             continue
         try:
-            dt = date_parser.parse(value)
+            dt = parsedate_to_datetime(value)
+            if dt is None:
+                continue
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=timezone.utc)
-            return dt
-        except (ValueError, TypeError):
+            return dt.astimezone(timezone.utc)
+        except (ValueError, TypeError, OverflowError):
             continue
     return None

@@ -1,18 +1,37 @@
 import { NavLink } from "react-router-dom";
-import { FileText, LayoutDashboard, Rss, Sparkles } from "lucide-react";
+import {
+  ClipboardCheck,
+  Download,
+  FileText,
+  Settings as SettingsIcon,
+  LayoutDashboard,
+  MessageSquareText,
+  Upload,
+  Search,
+  Sparkles,
+  Tags,
+  Database,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/articles", label: "Статьи", icon: FileText },
-  { to: "/sources", label: "Источники", icon: Rss },
+  { to: "/", label: "Дашборд", icon: LayoutDashboard },
+  { to: "/articles", label: "Документы", icon: FileText },
+  { to: "/review", label: "Ревью", icon: ClipboardCheck },
+  { to: "/search", label: "Поиск", icon: Search },
+  { to: "/assistant", label: "Ассистент", icon: Sparkles },
+  { to: "/import", label: "Импорт", icon: Upload },
+  { to: "/export", label: "Экспорт", icon: Download },
+  { to: "/sources", label: "Источники", icon: Database },
+  { to: "/taxonomy", label: "Рубрики", icon: Tags },
+  { to: "/prompts", label: "Промпты", icon: MessageSquareText },
+  { to: "/settings", label: "Настройки", icon: SettingsIcon },
 ];
 
 export function Sidebar() {
   return (
     <aside className="flex w-60 flex-col border-r border-border bg-card/50 px-3 py-6">
       <div className="mb-8 flex items-center gap-2 px-3">
-        <Sparkles className="h-5 w-5 text-primary" />
         <span className="text-lg font-semibold tracking-tight">Prism</span>
       </div>
       <nav className="flex flex-col gap-1">
@@ -35,9 +54,6 @@ export function Sidebar() {
           </NavLink>
         ))}
       </nav>
-      <div className="mt-auto px-3 text-xs text-muted-foreground">
-        v0.1 · Phase 1
-      </div>
     </aside>
   );
 }

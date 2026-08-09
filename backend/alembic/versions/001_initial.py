@@ -1,10 +1,3 @@
-"""Initial schema: sources, rubrics, articles, pipeline_events
-
-Revision ID: 001_initial
-Revises:
-Create Date: 2026-04-24
-
-"""
 from collections.abc import Sequence
 
 import sqlalchemy as sa
