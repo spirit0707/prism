@@ -6,14 +6,14 @@
 
 ## Quick start
 
-Требуется: Docker, Docker Compose, Ollama (на хосте).
+Docker, Docker Compose, Ollama.
 
 ```bash
 # 1. Скопировать env и проверить порты
 cp .env.example .env
 
 # 2. На хосте: скачать модель и запустить Ollama
-ollama pull qwen2.5:7b-instruct-q4_K_M
+ollama pull model
 ollama serve  # если не запущен как сервис
 
 # 3. Поднять инфраструктуру
@@ -85,9 +85,3 @@ React (Vite) ──► FastAPI ──► PostgreSQL + pgvector
 - **shadcn-компоненты**: `cd frontend && npx shadcn@latest add <name>`.
 - **LLM-ответы**: только через JSON Schema и `format: "json"`.
 - **API-клиент фронта** генерируется из OpenAPI, не пишется руками.
-
-## Тестирование
-
-- Backend: `pytest` (API через `httpx.AsyncClient`, таски через `pytest-celery`, Ollama и RSS замоканы).
-- Frontend: `vitest` + React Testing Library.
-- E2E smoke: скрипты в `scripts/`.
