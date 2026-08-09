@@ -1,9 +1,7 @@
-# Environment
 .env
 .env.local
 .env.*.local
 
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -22,7 +20,6 @@ htmlcov/
 dist/
 build/
 
-# Node
 node_modules/
 .vite/
 .turbo/
@@ -32,34 +29,27 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Build outputs
 frontend/dist/
 backend/alembic/versions/__pycache__/
 
-# Models & caches
 .cache/
 .huggingface/
-models/
+/models/
 
-# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# OS
 .DS_Store
 Thumbs.db
 
-# Docker
 docker-compose.override.yml
 
-# Logs & temp
 *.log
 logs/
 tmp/
 
-# Celery
 backend/celerybeat-schedule
 celerybeat-schedule
 celerybeat.pid
